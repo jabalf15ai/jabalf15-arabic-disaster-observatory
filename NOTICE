@@ -1,0 +1,32 @@
+================================================================================
+NOTICE — JABALF15 Arabic Disaster Observatory
+مرصد JABALF15 العربي للكوارث
+================================================================================
+
+COPYRIGHT OWNER
+  JABALF15 (GitHub user: jabalf15ai)
+  Year of first publication: 2026
+  Status: All Rights Reserved — see LICENSE
+
+WHAT IS PROTECTED HERE
+  - Single-file observatory UI (HTML / CSS / JS)
+  - Arabic RTL localization engine (places, compass, relative time, categories)
+  - Product name, visual system, and structure of this observatory
+
+WHAT IS NOT CLAIMED
+  - USGS earthquake data (U.S. Geological Survey — generally public domain)
+  - NASA EONET event data (NASA — use with attribution)
+  - HDX / EM-DAT package metadata (OCHA HDX; EM-DAT/CRED terms apply to EM-DAT)
+  - Google Fonts: Changa, IBM Plex Sans Arabic (their own font licenses)
+
+INDEPENDENT PRODUCT
+  This repository and its Vercel project are standalone.
+  Linking to jabalf15.com (if ever) is a future optional step and is NOT part
+  of this repository's default configuration.
+
+UNAUTHORIZED USE
+  Copying this interface without written permission is prohibited.
+  Public source visibility (e.g. browser View Source) does NOT grant a license.
+
+Contact for permissions: GitHub @jabalf15ai
+================================================================================

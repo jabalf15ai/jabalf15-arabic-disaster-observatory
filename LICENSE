@@ -1,0 +1,73 @@
+Copyright (c) 2026 JABALF15 (GitHub: jabalf15ai)
+All Rights Reserved.
+
+================================================================================
+JABALF15 ARABIC DISASTER OBSERVATORY
+مرصد JABALF15 العربي للكوارث
+================================================================================
+
+1. OWNERSHIP OF THIS WORK
+-------------------------
+The presentation layer of this project — including without limitation all HTML,
+CSS, and JavaScript authored for this observatory; Arabic localization logic
+(place-name dictionaries, compass translation, pluralized relative time);
+layout, branding, product name, and user-interface structure — is an original
+work owned by JABALF15 (jabalf15ai).
+
+This software and its documentation are NOT released under MIT, Apache-2.0,
+GPL, BSD, Unlicense, or any other open-source license unless a later written
+instrument signed by the owner expressly states otherwise.
+
+2. PROHIBITED WITHOUT PRIOR WRITTEN PERMISSION
+----------------------------------------------
+Except as allowed in section 3, you may NOT:
+
+  - copy, clone, fork for republication, or mirror this repository's
+    presentation code as your own product;
+  - remove or alter copyright, author, or attribution notices;
+  - rebrand, resell, or redistribute the interface (modified or unmodified);
+  - claim authorship of this observatory or of substantial portions of it;
+  - use the names "JABALF15" or "مرصد JABALF15 العربي للكوارث" in a way that
+    suggests endorsement or ownership by any party other than the owner.
+
+3. LIMITED PERMISSION (VIEWING ONLY)
+------------------------------------
+You may:
+
+  - view the officially published deployment operated by the owner;
+  - cite the work with full attribution for academic, journalistic, or
+    personal reference (text citation only — not full code republication).
+
+Any other use requires prior written permission from the copyright owner
+(contact via GitHub @jabalf15ai).
+
+4. THIRD-PARTY DATA (NOT CLAIMED BY THIS LICENSE)
+-------------------------------------------------
+Live data fetched from USGS, NASA EONET, and OCHA HDX / CRED EM-DAT remains
+subject to each provider's own terms and licenses. This project does not
+re-license or re-own those datasets. EM-DAT terms (including non-compete and
+registration requirements for non-commercial use of EM-DAT data) remain in
+force for anyone who uses EM-DAT data; this observatory only surfaces HDX
+package metadata and does not redistribute EM-DAT datasets.
+
+5. NO WARRANTY
+--------------
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. IN NO EVENT
+SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY
+ARISING FROM USE OF THE SOFTWARE. THIS IS NOT AN OFFICIAL WARNING SYSTEM.
+
+6. PROOF OF AUTHORSHIP
+----------------------
+Authorship is evidenced by: (a) copyright notices embedded in the source;
+(b) the Git commit history of the owner's repository; (c) the owner's
+deployment and GitHub account jabalf15ai; (d) this LICENSE file.
+
+7. INDEPENDENCE
+---------------
+This product is a standalone project. It is not a submodule of, and is not
+legally merged into, jabalf15.com or any other site unless the owner later
+decides otherwise in a separate step.
+
+================================================================================
+End of license.
+================================================================================

@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="مرصد JABALF15 العربي للكوارث — تجميع علني محدود لزلازل USGS وأحداث NASA EONET وبيانات تعريف EM-DAT عبر HDX">
+<meta name="author" content="JABALF15 / jabalf15ai">
+<meta name="copyright" content="Copyright (c) 2026 JABALF15 (jabalf15ai). All rights reserved.">
+<meta name="generator" content="Original work — JABALF15 Arabic Disaster Observatory">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://jabalf15-arabic-disaster-observatory.vercel.app/">
+<title>مرصد JABALF15 العربي للكوارث</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Changa:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08110F; --panel:#0F2320; --panel2:#122A26; --line:#1C3A35;
+  --text:#E6EFEC; --muted:#8AA8A2; --teal:#17C4A8; --gold:#D8A93C; --danger:#D96A5B;
+  --ok:#2db88a; --warn:#c9a227; --fail:#D96A5B;
+  --font-ui:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;
+  --font-display:'Changa',Tahoma,Arial,sans-serif;
+  --radius:4px; --max:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:var(--font-ui); font-size:15px; line-height:1.75;
+  font-variant-numeric:tabular-nums;
+}
+h1,h2,h3,h4{font-family:var(--font-display); font-weight:600; line-height:1.35; margin:0 0 .6rem}
+a{color:var(--teal); text-underline-offset:3px}
+a:hover{color:var(--gold)}
+:focus-visible{outline:2px solid var(--teal); outline-offset:2px}
+.skip{position:absolute; inset-inline-start:-999px; top:0; background:var(--gold); color:#08110F; padding:.5rem 1rem; z-index:99}
+.skip:focus{inset-inline-start:0}
+.wrap{max-width:var(--max); margin:0 auto; padding:0 1rem 3rem}
+.layout{display:grid; grid-template-columns:1fr; gap:1.25rem}
+@media(min-width:960px){
+  .layout{grid-template-columns:220px 1fr; align-items:start}
+  .side{position:sticky; top:1rem}
+}
+
+/* Cover */
+.cover{
+  border:1px solid var(--line); background:var(--panel);
+  padding:1.75rem 1.25rem 1.35rem; margin:1rem 0 1.25rem; border-radius:var(--radius);
+}
+.cover-eyebrow{font-family:var(--font-ui); font-size:.78rem; letter-spacing:.04em; color:var(--gold); margin:0 0 .4rem}
+.cover h1{font-size:clamp(1.45rem,3.5vw,2.1rem); color:var(--text)}
+.cover p{color:var(--muted); margin:.4rem 0 0; max-width:62ch}
+.monogram{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:3rem; height:3rem; border:1px solid var(--gold); color:var(--gold);
+  font-family:var(--font-display); font-weight:700; font-size:.95rem; margin-bottom:.75rem;
+}
+
+/* Live bar */
+.livebar{
+  display:flex; flex-wrap:wrap; gap:.65rem .9rem; align-items:center;
+  border:1px solid var(--line); background:var(--panel2); padding:.7rem 1rem; margin-bottom:1rem;
+  border-radius:var(--radius); font-size:.9rem;
+}
+.live-dot{
+  width:.55rem; height:.55rem; border-radius:50%; background:var(--teal);
+  display:inline-block; margin-inline-end:.35rem; vertical-align:middle;
+}
+.live-dot.pulse{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){
+  .live-dot.pulse{animation:none}
+  *{transition:none!important; animation:none!important}
+}
+.btn{
+  appearance:none; border:1px solid var(--line); background:var(--panel);
+  color:var(--text); font:inherit; font-size:.88rem; padding:.35rem .75rem;
+  border-radius:var(--radius); cursor:pointer;
+}
+.btn:hover{border-color:var(--teal); color:var(--teal)}
+.btn-gold{border-color:var(--gold); color:var(--gold)}
+.btn-gold:hover{background:rgba(216,169,60,.08)}
+.btn-copy{font-size:.78rem; padding:.2rem .55rem; margin-inline-start:.4rem; vertical-align:middle}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+
+/* KPI cards */
+.kpis{display:grid; grid-template-columns:repeat(2,1fr); gap:.75rem; margin-bottom:1.25rem}
+@media(min-width:720px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{
+  border:1px solid var(--line); background:var(--panel); padding:.9rem 1rem; border-radius:var(--radius);
+}
+.kpi .label{color:var(--muted); font-size:.82rem; margin:0 0 .25rem}
+.kpi .value{font-family:var(--font-display); font-size:1.55rem; color:var(--teal); margin:0}
+.kpi .hint{font-size:.75rem; color:var(--muted); margin:.3rem 0 0}
+
+/* Status chips */
+.chip{
+  display:inline-flex; align-items:center; gap:.3rem;
+  font-size:.75rem; padding:.12rem .45rem; border:1px solid var(--line);
+  border-radius:var(--radius); color:var(--muted); background:var(--bg);
+}
+.chip.load{color:var(--warn); border-color:rgba(201,162,39,.45)}
+.chip.ok{color:var(--ok); border-color:rgba(45,184,138,.45)}
+.chip.fail{color:var(--fail); border-color:rgba(217,106,91,.45)}
+.chip::before{
+  content:""; width:.45rem; height:.45rem; border-radius:50%; background:currentColor;
+}
+
+/* Feed panels */
+.feeds{display:grid; grid-template-columns:1fr; gap:.85rem; margin-bottom:1.25rem}
+@media(min-width:900px){.feeds{grid-template-columns:1fr 1fr 1fr}}
+.panel{
+  border:1px solid var(--line); background:var(--panel); border-radius:var(--radius);
+  display:flex; flex-direction:column; min-height:280px;
+}
+.panel-h{
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.4rem;
+  padding:.7rem .85rem; border-bottom:1px solid var(--line);
+}
+.panel-h h2{font-size:1rem; margin:0}
+.panel-b{padding:.55rem .7rem .85rem; flex:1; overflow:auto; max-height:420px}
+.panel-foot{
+  border-top:1px solid var(--line); padding:.55rem .85rem; font-size:.72rem; color:var(--muted);
+  line-height:1.55;
+}
+.panel-foot a{color:var(--teal)}
+.feed-item{
+  border-bottom:1px solid rgba(28,58,53,.7); padding:.55rem .2rem;
+}
+.feed-item:last-child{border-bottom:0}
+.feed-item .title{font-weight:500; margin:0 0 .15rem}
+.feed-item .meta{font-size:.8rem; color:var(--muted); display:flex; flex-wrap:wrap; gap:.25rem .65rem}
+.mag{
+  display:inline-block; min-width:2.4rem; text-align:center;
+  border:1px solid var(--line); padding:.05rem .3rem; font-size:.82rem; color:var(--gold);
+}
+.mag.hi{color:var(--danger); border-color:rgba(217,106,91,.5)}
+.err-box{
+  border:1px solid rgba(217,106,91,.45); background:rgba(217,106,91,.07);
+  color:var(--text); padding:.7rem .8rem; font-size:.9rem; border-radius:var(--radius);
+}
+.ok-box{
+  border:1px solid rgba(23,196,168,.35); background:rgba(23,196,168,.06);
+  padding:.7rem .8rem; font-size:.9rem; border-radius:var(--radius);
+}
+.warn-box{
+  border:1px solid rgba(216,169,60,.4); background:rgba(216,169,60,.06);
+  padding:.7rem .8rem; font-size:.9rem; border-radius:var(--radius); margin:.75rem 0;
+}
+
+/* Skeleton */
+.sk{height:.85rem; background:linear-gradient(90deg,var(--panel2),#183532,var(--panel2)); background-size:200% 100%; border-radius:2px; margin:.45rem 0}
+.sk.sm{width:40%}.sk.md{width:70%}.sk.lg{width:92%}
+@media(prefers-reduced-motion:no-preference){
+  .sk{animation:shimmer 1.4s linear infinite}
+}
+@keyframes shimmer{0%{background-position:100% 0}100%{background-position:-100% 0}}
+
+/* Side nav */
+.side nav{
+  border:1px solid var(--line); background:var(--panel); padding:.75rem; border-radius:var(--radius);
+}
+.side h2{font-size:.95rem; color:var(--gold); margin:0 0 .5rem}
+.side a{
+  display:block; color:var(--muted); text-decoration:none; font-size:.86rem;
+  padding:.28rem .2rem; border-inline-start:2px solid transparent; padding-inline-start:.45rem;
+}
+.side a:hover,.side a:focus-visible{color:var(--teal); border-color:var(--teal)}
+
+/* Content sections */
+section.block{
+  border:1px solid var(--line); background:var(--panel); padding:1.1rem 1rem 1.2rem;
+  margin-bottom:1rem; border-radius:var(--radius); scroll-margin-top:1rem;
+}
+section.block > h2{font-size:1.2rem; color:var(--gold); display:flex; flex-wrap:wrap; align-items:center; gap:.35rem}
+section.block h3{font-size:1.02rem; color:var(--teal); margin:1rem 0 .4rem}
+.prose p{margin:.45rem 0; color:var(--text)}
+.prose ul,.prose ol{margin:.4rem 0; padding-inline-start:1.2rem; color:var(--text)}
+.prose li{margin:.25rem 0}
+table.data{
+  width:100%; border-collapse:collapse; font-size:.86rem; margin:.6rem 0;
+}
+table.data th,table.data td{
+  border:1px solid var(--line); padding:.45rem .55rem; text-align:right; vertical-align:top;
+}
+table.data th{background:var(--panel2); color:var(--gold); font-weight:600}
+table.data td{color:var(--text)}
+.callout{
+  border:1px solid var(--line); border-inline-start:3px solid var(--gold);
+  padding:.65rem .8rem; margin:.7rem 0; background:var(--panel2); font-size:.9rem;
+}
+.callout.crit{border-inline-start-color:var(--danger)}
+.callout.tip{border-inline-start-color:var(--teal)}
+.sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0}
+footer.site{
+  border-top:1px solid var(--line); margin-top:1.5rem; padding:1rem 0 2rem;
+  font-size:.82rem; color:var(--muted); text-align:center;
+}
+
+/* Print */
+@media print{
+  :root{
+    --bg:#fff; --panel:#fff; --panel2:#f6f8f7; --line:#bbb;
+    --text:#111; --muted:#444; --teal:#0a6b5c; --gold:#8a6a12; --danger:#a33;
+  }
+  body{background:#fff; color:#111; font-size:11pt}
+  .livebar .btn, .btn-copy, .side, .skip, .live-dot.pulse{display:none!important}
+  .layout{display:block}
+  .panel{break-inside:avoid; max-height:none; overflow:visible}
+  .panel-b{max-height:none; overflow:visible}
+  section.block{break-inside:avoid; box-shadow:none}
+  a{color:#064; text-decoration:underline}
+  .cover,.panel,.kpi,section.block,.livebar{border-color:#999}
+}
+@media(max-width:380px){
+  body{font-size:14px}
+  .wrap{padding:0 .65rem 2rem}
+  .kpis{grid-template-columns:1fr 1fr; gap:.5rem}
+  .kpi .value{font-size:1.25rem}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<div class="wrap">
+  <header class="cover" id="top">
+    <div class="monogram" aria-hidden="true">J15</div>
+    <p class="cover-eyebrow">JABALF15 · OPEN DATA OBSERVATORY</p>
+    <h1>مرصد JABALF15 العربي للكوارث</h1>
+    <p>
+      لوحة عربية بالكامل (RTL) لتجميع مقتطفات علنية حية من زلازل USGS، وأحداث NASA EONET النشطة،
+      وتحقّق تاريخ إصدار ملف تعريف EM-DAT عبر HDX. بلا مفاتيح، بلا تسجيل، بلا وسيط، وبلا أرقام مخترعة.
+    </p>
+  </header>
+
+  <div class="livebar" role="status" aria-live="polite">
+    <span><span class="live-dot pulse" id="liveDot" aria-hidden="true"></span><strong>حالة المرصد:</strong> <span id="liveLabel">يجهّز…</span></span>
+    <span class="muted">آخر تحديث: <time id="lastUpdate" class="num">—</time></span>
+    <span class="muted">التحديث التلقائي كل 300 ثانية</span>
+    <button type="button" class="btn btn-gold" id="btnRefresh">تحديث الآن</button>
+    <span class="chip" id="chipUsgsG">USGS عالمي</span>
+    <span class="chip" id="chipUsgsA">USGS المنطقة</span>
+    <span class="chip" id="chipEonet">EONET</span>
+    <span class="chip" id="chipEmdat">EM-DAT/HDX</span>
+  </div>
+
+  <div class="kpis" aria-label="مؤشرات موجزة">
+    <div class="kpi">
+      <p class="label">زلازل عالمية (≥ 4.5 · 7 أيام)</p>
+      <p class="value num" id="kpiGlobal">—</p>
+      <p class="hint">من USGS FDSN</p>
+    </div>
+    <div class="kpi">
+      <p class="label">زلازل المنطقة العربية (≥ 3 · 30 يوماً)</p>
+      <p class="value num" id="kpiArab">—</p>
+      <p class="hint">صندوق العرض: 12–38°ش، 18°غ–60°ش</p>
+    </div>
+    <div class="kpi">
+      <p class="label">أحداث طبيعية نشطة</p>
+      <p class="value num" id="kpiEonet">—</p>
+      <p class="hint">NASA EONET · مفتوحة · 30 يوماً</p>
+    </div>
+    <div class="kpi">
+      <p class="label">آخر تعديل لملف EM-DAT</p>
+      <p class="value" id="kpiEmdat" style="font-size:1.05rem">—</p>
+      <p class="hint">بيانات وصفية من HDX فقط</p>
+    </div>
+  </div>
+
+  <div class="feeds" id="feeds">
+    <article class="panel" id="panel-global" aria-labelledby="h-global">
+      <div class="panel-h">
+        <h2 id="h-global">زلازل عالمية</h2>
+        <span class="chip load" id="st-global">يُحمَّل</span>
+      </div>
+      <div class="panel-b" id="list-global">
+        <div class="sk lg"></div><div class="sk md"></div><div class="sk sm"></div>
+        <div class="sk lg"></div><div class="sk md"></div>
+      </div>
+      <footer class="panel-foot">
+        المصدر: <a href="https://earthquake.usgs.gov/fdsnws/event/1/" target="_blank" rel="noopener">USGS Earthquake Hazards Program — FDSN Event Web Service</a>
+        · الترخيص: <a href="https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits" target="_blank" rel="noopener">عمل حكومي أمريكي — ملكية عامة (Public Domain)</a>
+        · <a href="https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&orderby=time&limit=200&minmagnitude=4.5" id="link-usgs-g" target="_blank" rel="noopener">رابط الاستعلام الحالي</a>
+      </footer>
+    </article>
+
+    <article class="panel" id="panel-arab" aria-labelledby="h-arab">
+      <div class="panel-h">
+        <h2 id="h-arab">زلازل المنطقة العربية والجوار</h2>
+        <span class="chip load" id="st-arab">يُحمَّل</span>
+      </div>
+      <div class="panel-b" id="list-arab">
+        <div class="sk lg"></div><div class="sk md"></div><div class="sk sm"></div>
+        <div class="sk lg"></div><div class="sk md"></div>
+      </div>
+      <footer class="panel-foot">
+        المصدر: <a href="https://earthquake.usgs.gov/fdsnws/event/1/" target="_blank" rel="noopener">USGS FDSN Event Web Service</a>
+        · الترخيص: <a href="https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits" target="_blank" rel="noopener">Public Domain (USGS)</a>
+        · صندوق جغرافي ثابت كما في مواصفات المرصد · <a href="#" id="link-usgs-a" target="_blank" rel="noopener">رابط الاستعلام</a>
+      </footer>
+    </article>
+
+    <article class="panel" id="panel-eonet" aria-labelledby="h-eonet">
+      <div class="panel-h">
+        <h2 id="h-eonet">أحداث طبيعية نشطة</h2>
+        <span class="chip load" id="st-eonet">يُحمَّل</span>
+      </div>
+      <div class="panel-b" id="list-eonet">
+        <div class="sk lg"></div><div class="sk md"></div><div class="sk sm"></div>
+        <div class="sk lg"></div><div class="sk md"></div>
+      </div>
+      <footer class="panel-foot">
+        المصدر: <a href="https://eonet.gsfc.nasa.gov/docs/v3" target="_blank" rel="noopener">NASA Earth Observatory Natural Event Tracker (EONET) v3</a>
+        · الترخيص: <a href="https://www.nasa.gov/nasa-brand-center/images-and-media/" target="_blank" rel="noopener">بيانات NASA عامة مع إسناد موصى به</a>
+        · <a href="https://eonet.gsfc.nasa.gov/api/v3/events?status=open&days=30&limit=60" target="_blank" rel="noopener">رابط الاستعلام</a>
+      </footer>
+    </article>
+  </div>
+
+  <div class="warn-box" id="emdat-banner" role="status">
+    <strong>حالة EM-DAT (عبر HDX):</strong>
+    <span id="emdat-status-text"> جارٍ التحقق من سجل الحزمة…</span>
+    <div class="panel-foot" style="border:0;padding:.45rem 0 0;margin:0">
+      المصدر: <a href="https://data.humdata.org/dataset/emdat-country-profiles" target="_blank" rel="noopener">HDX — EM-DAT Country Profiles</a>
+      · API: <a href="https://data.humdata.org/api/3/action/package_show?id=emdat-country-profiles" target="_blank" rel="noopener">CKAN package_show</a>
+      · الجهة الأصلية: <a href="https://www.emdat.be/" target="_blank" rel="noopener">CRED / EM-DAT</a>
+      · لا نعيد نشر مجموعة EM-DAT؛ نعرض فقط بيانات وصفية عن آخر إصدار معلن على HDX.
+    </div>
+  </div>
+
+  <div class="layout" id="main">
+    <aside class="side" aria-label="فهرس الأقسام">
+      <nav>
+        <h2>الفهرس</h2>
+        <a href="#sec-about">عن المرصد</a>
+        <a href="#sec-method">المنهج والتعريب</a>
+        <a href="#sec-sources">المصادر المعتمدة والمستبعدة</a>
+        <a href="#sec-history">طبقة مرجعية (غير حية)</a>
+        <a href="#sec-limits">ما لا يقدّمه هذا المرصد</a>
+        <a href="#sec-attribution">الإسناد والحقوق وسياسة النشر</a>
+        <a href="#sec-cors">سجل تحقق CORS</a>
+        <a href="#sec-legal">حقوق التأليف</a>
+        <a href="#top">أعلى الصفحة</a>
+      </nav>
+    </aside>
+
+    <div class="content">
+      <section class="block prose" id="sec-about">
+        <h2>عن المرصد <button type="button" class="btn btn-copy" data-cite="about">نسخ الاستشهاد</button></h2>
+        <p>
+          «مرصد JABALF15 العربي للكوارث» واجهة عربية مستقلة لعرض <strong>مقتطفات محدودة</strong> من مصادر بيانات
+          مفتوحة تعمل مباشرة من المتصفح. صُمّم ليُفتح بالنقر المزدوج (ملف HTML واحد) دون خادم ودون مفاتيح وصول.
+        </p>
+        <p>
+          كل رقم ظاهر في البطاقات واللوحات يأتي من استجابة API حية لحظة التحديث، أو من الطبقة المرجعية
+          المضمّنة أدناه (نصوص منهجية فقط — بلا أرقام كوارث مخترعة).
+        </p>
+      </section>
+
+      <section class="block prose" id="sec-method">
+        <h2>المنهج والتعريب <button type="button" class="btn btn-copy" data-cite="method">نسخ الاستشهاد</button></h2>
+        <h3>تعريب المواقع (USGS place)</h3>
+        <ul>
+          <li>بوصلة من 16 اتجاهاً: N→شمال، NNE→شمال شمال شرق، …، NNW→شمال شمال غرب.</li>
+          <li>نمط المسافة: <span class="num" dir="ltr">36 km NNE of Suez, Egypt</span> ← «36 كم شمال شمال شرق السويس، مصر».</li>
+          <li>لاحقة region: <span dir="ltr">South Sandwich Islands region</span> ← «منطقة جزر ساندويتش الجنوبية».</li>
+          <li>الأسماء غير الموجودة في القاموس تُترك كما وردت — بلا تخمين.</li>
+        </ul>
+        <h3>صرف الزمن (اختبار قبول)</h3>
+        <ul>
+          <li>1 → «قبل ساعة» · 2 → «قبل ساعتين» · 3–10 → «قبل 3 ساعات» · 11+ → «قبل 11 ساعة».</li>
+          <li>الأيام: «قبل يومين» / «قبل 3 أيام» / «قبل 15 يوماً».</li>
+        </ul>
+        <h3>الأرقام والاتجاه</h3>
+        <p>الخانات اللاتينية مع فاصل آلاف عند العرض. المستند بالكامل <code dir="ltr">dir="rtl" lang="ar"</code>.</p>
+      </section>
+
+      <section class="block prose" id="sec-sources">
+        <h2>المصادر المعتمدة والمستبعدة <button type="button" class="btn btn-copy" data-cite="sources">نسخ الاستشهاد</button></h2>
+        <h3>معتمدة (تحقّق CORS في جلسة البناء)</h3>
+        <table class="data">
+          <thead>
+            <tr><th>المصدر</th><th>الاستخدام</th><th>CORS</th><th>HTTP</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>USGS FDSN (عالمي)</td>
+              <td>زلازل ≥ 4.5 · آخر 7 أيام · حد 200</td>
+              <td><code dir="ltr">access-control-allow-origin: *</code></td>
+              <td class="num">200</td>
+            </tr>
+            <tr>
+              <td>USGS FDSN (المنطقة العربية)</td>
+              <td>≥ 3 · آخر 30 يوماً · صندوق جغرافي ثابت</td>
+              <td><code dir="ltr">*</code></td>
+              <td class="num">200</td>
+            </tr>
+            <tr>
+              <td>NASA EONET v3</td>
+              <td>أحداث مفتوحة · 30 يوماً · حد 60</td>
+              <td><code dir="ltr">*</code></td>
+              <td class="num">200</td>
+            </tr>
+            <tr>
+              <td>HDX CKAN package_show</td>
+              <td>تاريخ آخر تعديل لـ EM-DAT Country Profiles</td>
+              <td><code dir="ltr">*</code></td>
+              <td class="num">200</td>
+            </tr>
+          </tbody>
+        </table>
+        <h3>مستبعدة عمداً</h3>
+        <table class="data">
+          <thead>
+            <tr><th>المصدر</th><th>سبب الاستبعاد</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>GDACS</td><td>يعمل عبر الشبكة لكن بلا ترويسة CORS صالحة لاستهلاك المتصفح المباشر؛ يحتاج وسيط خادم — ممنوع هنا.</td></tr>
+            <tr><td>IFRC GO</td><td>استجابة 200 لكن <strong>بدون</strong> <code dir="ltr">Access-Control-Allow-Origin</code> — لا يمكن قراءتها من صفحة file:// أو نطاق آخر دون وسيط.</td></tr>
+            <tr><td>Copernicus EMS</td><td>واجهة/مسارات غير مهيأة لـ CORS المتصفح؛ غير صالحة كمصدر JSON علني مباشر لهذا الملف.</td></tr>
+            <tr><td>Smithsonian Volcanoes</td><td>خدمات الويب غير مفتوحة لـ CORS المتصفح (403/قيود) — مستبعد.</td></tr>
+            <tr><td>ReliefWeb v1</td><td>مُوقفة نهائياً (HTTP 410).</td></tr>
+            <tr><td>ReliefWeb v2</td><td>ترفض أي <code dir="ltr">appname</code> غير معتمد مسبقاً — يتعارض مع قيد «صفر تسجيل».</td></tr>
+            <tr><td>أي corsproxy / allorigins</td><td>وسطاء عامون خارجيون — <strong>ممنوعة منعاً باتاً</strong> في مواصفات هذا المرصد.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="block prose" id="sec-history">
+        <h2>طبقة مرجعية مضمّنة (غير حية) <button type="button" class="btn btn-copy" data-cite="history">نسخ الاستشهاد</button></h2>
+        <p class="callout tip">
+          هذه الطبقة <strong>نصوص منهجية فقط</strong>. لا تتضمن أعداد وفيات أو خسائر أو إحصاءات كوارث مخزّنة.
+          أي رقم كمي في واجهة التغذية يأتي حصراً من API لحظة الجلب.
+        </p>
+        <ul>
+          <li>صندوق المنطقة العربية المستخدم في الاستعلام الجغرافي: خط العرض 12°–38°، خط الطول −18°–60° (WGS84).</li>
+          <li>عتبة العالم: قدر 4.5 فأعلى · نافذة 7 أيام · ترتيب زمني تنازلي · حد 200 حدثاً.</li>
+          <li>عتبة المنطقة: قدر 3.0 فأعلى · نافذة 30 يوماً.</li>
+          <li>EONET: الحالة <code dir="ltr">open</code> · days=30 · limit=60.</li>
+          <li>EM-DAT عبر HDX: نقرأ <code dir="ltr">metadata_modified</code> واسم المورد وروابط السجل فقط — لا نحمّل ملف XLSX ولا نعيد توزيعه.</li>
+        </ul>
+      </section>
+
+      <section class="block prose" id="sec-limits">
+        <h2>ما لا يقدّمه هذا المرصد <button type="button" class="btn btn-copy" data-cite="limits">نسخ الاستشهاد</button></h2>
+        <div class="callout crit">
+          <ul>
+            <li><strong>لا إنذارات فورية</strong> ولا إشعارات طوارئ رسمية.</li>
+            <li><strong>لا توقّعات</strong> زلزالية أو مناخية أو بركانية.</li>
+            <li><strong>ليس بديلاً</strong> عن الدفاع المدني، الأرصاد، المسح الجيولوجي، أو غرف العمليات الوطنية.</li>
+            <li>لا يغطي كل الكوارث: يعتمد فقط على ما تنشره المصادر الأربعة المعتمدة أعلاه.</li>
+            <li>التأخير وارد: يعتمد على زمن نشر المصدر وعلى مهلة الشبكة (15 ثانية لكل طلب).</li>
+          </ul>
+        </div>
+        <p>في حالات الطوارئ: اتبع القنوات الرسمية في بلدك.</p>
+      </section>
+
+      <section class="block prose" id="sec-attribution">
+        <h2>الإسناد والحقوق وسياسة النشر <button type="button" class="btn btn-copy" data-cite="attribution">نسخ الاستشهاد</button></h2>
+        <table class="data">
+          <thead>
+            <tr>
+              <th>المصدر</th>
+              <th>الجهة المالكة</th>
+              <th>ما يُستخدم منه</th>
+              <th>دورية التحديث</th>
+              <th>الترخيص / الشروط</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>USGS FDSN Event</td>
+              <td>U.S. Geological Survey</td>
+              <td>مقتطف GeoJSON: القدر، الزمن، المكان، الإحداثيات، العمق، الرابط</td>
+              <td>حي عند كل تحديث (≤ 5 دقائق في المرصد)</td>
+              <td>عمل حكومي أمريكي — ملكية عامة؛ يُفضَّل الإسناد إلى USGS</td>
+            </tr>
+            <tr>
+              <td>NASA EONET v3</td>
+              <td>NASA / Earth Observatory</td>
+              <td>عنوان الحدث، الفئة، تاريخ الإغلاق/الفتح، الرابط، مصدر فرعي إن وُجد</td>
+              <td>حي عند كل تحديث</td>
+              <td>بيانات عامة مع إسناد NASA/EONET</td>
+            </tr>
+            <tr>
+              <td>HDX CKAN</td>
+              <td>OCHA HDX</td>
+              <td>بيانات وصفية للحزمة والمورد (الاسم، تاريخ التعديل، الرابط)</td>
+              <td>حي عند كل تحديث</td>
+              <td>حسب ترخيص كل مجموعة على HDX؛ نربط بالسجل ولا نعيد الملف</td>
+            </tr>
+            <tr>
+              <td>EM-DAT (أصل البيانات)</td>
+              <td>CRED — جامعة لوفان الكاثوليكية</td>
+              <td><strong>لا نعيد نشر البيانات</strong>؛ نُظهر فقط أن السجل منشور على HDX وتاريخه</td>
+              <td>حسب إصدارات CRED/HDX</td>
+              <td>
+                شروط EM-DAT تمنع إنشاء أداة منافسة لمنصتهم وتشترط الاستشهاد الصحيح.
+                الاستخدام غير التجاري مجاني بعد التسجيل لدى EM-DAT.
+                هذا المرصد <strong>ليس</strong> بديلاً عن EM-DAT ولا يعيد توزيع مجموعتها.
+              </td>
+            </tr>
+            <tr>
+              <td>مرصد JABALF15 (هذه الواجهة)</td>
+              <td>JABALF15</td>
+              <td>تعريب العرض، ترتيب الواجهة، تحويل الاتجاهات والزمن</td>
+              <td>—</td>
+              <td>وسيط تعريبي للعرض فقط؛ الحقوق الأصلية تبقى للمصادر</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="callout">
+          سياسة النشر: لا إعادة نشر لأي مجموعة بيانات كاملة. يُسمح بمقتطفات وتجميعات عرض مع رابط مباشر إلى السجل الأصلي.
+          عند الاقتباس انسخ عبر أزرار «نسخ الاستشهاد»: المصدر الأصلي أولاً، ثم المرصد كوسيط تعريبي، مع تاريخ الاطّلاع.
+        </p>
+      </section>
+
+      <section class="block prose" id="sec-cors">
+        <h2>سجل تحقق CORS (جلسة البناء) <button type="button" class="btn btn-copy" data-cite="cors">نسخ الاستشهاد</button></h2>
+        <p>قبل كتابة منطق الجلب تُحقِّق من الترويسات التالية (HEAD/استجابة ناجحة):</p>
+        <table class="data">
+          <thead><tr><th>URL (مختصر)</th><th>HTTP</th><th>Access-Control-Allow-Origin</th></tr></thead>
+          <tbody>
+            <tr><td dir="ltr">earthquake.usgs.gov/fdsnws/event/1/query?…</td><td class="num">200</td><td dir="ltr">*</td></tr>
+            <tr><td dir="ltr">eonet.gsfc.nasa.gov/api/v3/events?…</td><td class="num">200</td><td dir="ltr">*</td></tr>
+            <tr><td dir="ltr">data.humdata.org/api/3/action/package_show?id=emdat-country-profiles</td><td class="num">200</td><td dir="ltr">*</td></tr>
+          </tbody>
+        </table>
+        <p class="muted">التحقق أُعيد في بيئة البناء بتاريخ الاطّلاع الظاهر عند النسخ. إن تغيّرت سياسة مصدر لاحقاً سيظهر الفشل علناً في لوحته.</p>
+      </section>
+
+      <section class="block prose" id="sec-legal">
+        <h2>حقوق التأليف والنشر <button type="button" class="btn btn-copy" data-cite="legal">نسخ الاستشهاد</button></h2>
+        <div class="callout crit">
+          <p><strong>© 2026 JABALF15 (حساب GitHub: jabalf15ai).</strong> جميع الحقوق محفوظة.</p>
+          <p>هذا العمل (واجهة HTML/CSS/JS، التعريب، القواميس، ترتيب العرض، والعلامة «مرصد JABALF15 العربي للكوارث») محمي بموجب قوانين حقوق المؤلف. <strong>ليس ملكية عامة</strong> ولا يُرخَّص كـ MIT/Apache/GPL.</p>
+          <ul>
+            <li>يُمنع النسخ، التعديل، إعادة التوزيع، أو إعادة النشر لأي جزء من الواجهة دون إذن كتابي مسبق.</li>
+            <li>يُمنع نسب العمل لغير مؤلفه أو إزالة إشعارات الحقوق.</li>
+            <li>عرض البيانات المفتوحة لا ينقل ملكية تلك البيانات؛ تبقى لـ USGS / NASA / HDX / CRED.</li>
+            <li>الاستخدام الشخصي للاطّلاع مسموح عبر النشر الرسمي فقط.</li>
+          </ul>
+          <p>منتج <strong>مستقل</strong> — غير مدمج في jabalf15.com أو أي موقع آخر. للطلبات: GitHub <span dir="ltr">@jabalf15ai</span>.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <footer class="site">
+    <p><strong>© 2026 JABALF15 (jabalf15ai)</strong> — مرصد JABALF15 العربي للكوارث</p>
+    <p>واجهة العرض والتعريب والكود: حقوق محفوظة بالكامل (All Rights Reserved). يُمنع النسخ أو إعادة النشر دون إذن كتابي مسبق.</p>
+    <p>البيانات ملك مصادرها (USGS · NASA EONET · HDX/CRED EM-DAT). منتج مستقل — إثبات التأليف عبر سجل Git وتاريخ النشر.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ========== Utilities ========== */
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function fmtNum(n) {
+    if (n == null || n !== n) return '—';
+    return Number(n).toLocaleString('en-US');
+  }
+
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+
+  function isoDateUTC(d) {
+    return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate());
+  }
+
+  function formatStamp(d) {
+    try {
+      return new Intl.DateTimeFormat('ar', {
+        year: 'numeric', month: 'long', day: 'numeric',
+        hour: '2-digit', minute: '2-digit', second: '2-digit',
+        hour12: false, timeZoneName: 'short'
+      }).format(d);
+    } catch (e) {
+      return d.toISOString();
+    }
+  }
+
+  /* ========== Arabic relative time (acceptance tests) ========== */
+  function arUnit(n, forms) {
+    /* forms: {one, dual, few, many} — few=3..10, many=11+ */
+    var x = Math.floor(Math.abs(n));
+    if (x === 1) return forms.one;
+    if (x === 2) return forms.dual;
+    if (x >= 3 && x <= 10) return 'قبل ' + x + ' ' + forms.few;
+    return 'قبل ' + x + ' ' + forms.many;
+  }
+
+  function ago(ms) {
+    if (ms == null || ms !== ms) return 'وقت غير معروف';
+    var then = typeof ms === 'number' ? ms : Date.parse(ms);
+    if (then !== then) return 'وقت غير معروف';
+    var sec = Math.round((Date.now() - then) / 1000);
+    if (sec < 0) sec = 0;
+    if (sec < 45) return 'الآن';
+    var min = Math.round(sec / 60);
+    if (min < 60) {
+      return arUnit(min, {
+        one: 'قبل دقيقة', dual: 'قبل دقيقتين',
+        few: 'دقائق', many: 'دقيقة'
+      });
+    }
+    var hr = Math.round(min / 60);
+    if (hr < 24) {
+      return arUnit(hr, {
+        one: 'قبل ساعة', dual: 'قبل ساعتين',
+        few: 'ساعات', many: 'ساعة'
+      });
+    }
+    var day = Math.round(hr / 24);
+    if (day < 30) {
+      return arUnit(day, {
+        one: 'قبل يوم', dual: 'قبل يومين',
+        few: 'أيام', many: 'يوماً'
+      });
+    }
+    var mon = Math.round(day / 30);
+    if (mon < 12) {
+      return arUnit(mon, {
+        one: 'قبل شهر', dual: 'قبل شهرين',
+        few: 'أشهر', many: 'شهراً'
+      });
+    }
+    var yr = Math.round(day / 365);
+    return arUnit(yr, {
+      one: 'قبل سنة', dual: 'قبل سنتين',
+      few: 'سنوات', many: 'سنة'
+    });
+  }
+
+  /* ========== 16-point compass ========== */
+  var COMPASS = {
+    N: 'شمال', NNE: 'شمال شمال شرق', NE: 'شمال شرق', ENE: 'شرق شمال شرق',
+    E: 'شرق', ESE: 'شرق جنوب شرق', SE: 'جنوب شرق', SSE: 'جنوب جنوب شرق',
+    S: 'جنوب', SSW: 'جنوب جنوب غرب', SW: 'جنوب غرب', WSW: 'غرب جنوب غرب',
+    W: 'غرب', WNW: 'غرب شمال غرب', NW: 'شمال غرب', NNW: 'شمال شمال غرب'
+  };
+
+  /* ========== Countries ≥120 ========== */
+  var COUNTRIES = {
+    'Afghanistan': 'أفغانستان', 'Albania': 'ألبانيا', 'Algeria': 'الجزائر', 'Andorra': 'أندورا',
+    'Angola': 'أنغولا', 'Argentina': 'الأرجنتين', 'Armenia': 'أرمينيا', 'Australia': 'أستراليا',
+    'Austria': 'النمسا', 'Azerbaijan': 'أذربيجان', 'Bahrain': 'البحرين', 'Bangladesh': 'بنغلاديش',
+    'Belarus': 'بيلاروس', 'Belgium': 'بلجيكا', 'Belize': 'بليز', 'Benin': 'بنين',
+    'Bhutan': 'بوتان', 'Bolivia': 'بوليفيا', 'Bosnia and Herzegovina': 'البوسنة والهرسك',
+    'Botswana': 'بوتسوانا', 'Brazil': 'البرازيل', 'Brunei': 'بروناي', 'Bulgaria': 'بلغاريا',
+    'Burkina Faso': 'بوركينا فاسو', 'Burundi': 'بوروندي', 'Cambodia': 'كمبوديا', 'Cameroon': 'الكاميرون',
+    'Canada': 'كندا', 'Chad': 'تشاد', 'Chile': 'تشيلي', 'China': 'الصين',
+    'Colombia': 'كولومبيا', 'Comoros': 'جزر القمر', 'Congo': 'الكونغو',
+    'Costa Rica': 'كوستاريكا', 'Croatia': 'كرواتيا', 'Cuba': 'كوبا', 'Cyprus': 'قبرص',
+    'Czechia': 'التشيك', 'Czech Republic': 'التشيك', 'Denmark': 'الدنمارك', 'Djibouti': 'جيبوتي',
+    'Dominican Republic': 'جمهورية الدومينيكان', 'Ecuador': 'الإكوادور', 'Egypt': 'مصر',
+    'El Salvador': 'السلفادور', 'Eritrea': 'إريتريا', 'Estonia': 'إستونيا', 'Eswatini': 'إسواتيني',
+    'Ethiopia': 'إثيوبيا', 'Fiji': 'فيجي', 'Finland': 'فنلندا', 'France': 'فرنسا',
+    'Gabon': 'الغابون', 'Gambia': 'غامبيا', 'Georgia': 'جورجيا', 'Germany': 'ألمانيا',
+    'Ghana': 'غانا', 'Greece': 'اليونان', 'Guatemala': 'غواتيمالا', 'Guinea': 'غينيا',
+    'Guyana': 'غيانا', 'Haiti': 'هايتي', 'Honduras': 'هندوراس', 'Hungary': 'المجر',
+    'Iceland': 'آيسلندا', 'India': 'الهند', 'Indonesia': 'إندونيسيا', 'Iran': 'إيران',
+    'Iraq': 'العراق', 'Ireland': 'أيرلندا', 'Israel': 'إسرائيل', 'Italy': 'إيطاليا',
+    'Ivory Coast': 'ساحل العاج', 'Jamaica': 'جامايكا', 'Japan': 'اليابان', 'Jordan': 'الأردن',
+    'Kazakhstan': 'كازاخستان', 'Kenya': 'كينيا', 'Kuwait': 'الكويت', 'Kyrgyzstan': 'قيرغيزستان',
+    'Laos': 'لاوس', 'Latvia': 'لاتفيا', 'Lebanon': 'لبنان', 'Lesotho': 'ليسوتو',
+    'Liberia': 'ليبيريا', 'Libya': 'ليبيا', 'Lithuania': 'ليتوانيا', 'Luxembourg': 'لوكسمبورغ',
+    'Madagascar': 'مدغشقر', 'Malawi': 'ملاوي', 'Malaysia': 'ماليزيا', 'Maldives': 'المالديف',
+    'Mali': 'مالي', 'Malta': 'مالطا', 'Mauritania': 'موريتانيا', 'Mauritius': 'موريشيوس',
+    'Mexico': 'المكسيك', 'Moldova': 'مولدوفا', 'Mongolia': 'منغوليا', 'Montenegro': 'الجبل الأسود',
+    'Morocco': 'المغرب', 'Mozambique': 'موزمبيق', 'Myanmar': 'ميانمار', 'Namibia': 'ناميبيا',
+    'Nepal': 'نيبال', 'Netherlands': 'هولندا', 'New Zealand': 'نيوزيلندا', 'Nicaragua': 'نيكاراغوا',
+    'Niger': 'النيجر', 'Nigeria': 'نيجيريا', 'North Korea': 'كوريا الشمالية', 'North Macedonia': 'مقدونيا الشمالية',
+    'Norway': 'النرويج', 'Oman': 'عُمان', 'Pakistan': 'باكستان', 'Palestine': 'فلسطين',
+    'Panama': 'بنما', 'Papua New Guinea': 'بابوا غينيا الجديدة', 'Paraguay': 'باراغواي',
+    'Peru': 'بيرو', 'Philippines': 'الفلبين', 'Poland': 'بولندا', 'Portugal': 'البرتغال',
+    'Qatar': 'قطر', 'Romania': 'رومانيا', 'Russia': 'روسيا', 'Rwanda': 'رواندا',
+    'Saudi Arabia': 'السعودية', 'Senegal': 'السنغال', 'Serbia': 'صربيا', 'Singapore': 'سنغافورة',
+    'Slovakia': 'سلوفاكيا', 'Slovenia': 'سلوفينيا', 'Somalia': 'الصومال', 'South Africa': 'جنوب أفريقيا',
+    'South Korea': 'كوريا الجنوبية', 'South Sudan': 'جنوب السودان', 'Spain': 'إسبانيا',
+    'Sri Lanka': 'سريلانكا', 'Sudan': 'السودان', 'Suriname': 'سورينام', 'Sweden': 'السويد',
+    'Switzerland': 'سويسرا', 'Syria': 'سوريا', 'Taiwan': 'تايوان', 'Tajikistan': 'طاجيكستان',
+    'Tanzania': 'تنزانيا', 'Thailand': 'تايلاند', 'Togo': 'توغو', 'Trinidad and Tobago': 'ترينيداد وتوباغو',
+    'Tunisia': 'تونس', 'Turkey': 'تركيا', 'Turkmenistan': 'تركمانستان', 'Uganda': 'أوغندا',
+    'Ukraine': 'أوكرانيا', 'United Arab Emirates': 'الإمارات', 'UAE': 'الإمارات',
+    'United Kingdom': 'المملكة المتحدة', 'UK': 'المملكة المتحدة',
+    'United States': 'الولايات المتحدة', 'USA': 'الولايات المتحدة', 'US': 'الولايات المتحدة',
+    'Uruguay': 'الأوروغواي', 'Uzbekistan': 'أوزبكستان', 'Venezuela': 'فنزويلا', 'Vietnam': 'فيتنام',
+    'Yemen': 'اليمن', 'Zambia': 'زامبيا', 'Zimbabwe': 'زيمبابوي',
+    'South Sandwich Islands': 'جزر ساندويتش الجنوبية',
+    'Falkland Islands': 'جزر فوكلاند', 'Greenland': 'غرينلاند', 'Puerto Rico': 'بورتوريكو',
+    'Guam': 'غوام', 'American Samoa': 'ساموا الأمريكية', 'Tonga': 'تونغا', 'Vanuatu': 'فانواتو',
+    'Solomon Islands': 'جزر سليمان', 'New Caledonia': 'كاليدونيا الجديدة',
+    'Canary Islands': 'جزر الكناري', 'Azores': 'الأزور', 'Kosovo': 'كوسوفو'
+  };
+
+  /* ========== Cities ≥90 (Arab + regional) ========== */
+  var CITIES = {
+    'Suez': 'السويس', 'Cairo': 'القاهرة', 'Alexandria': 'الإسكندرية', 'Giza': 'الجيزة',
+    'Luxor': 'الأقصر', 'Aswan': 'أسوان', 'Port Said': 'بورسعيد', 'Ismailia': 'الإسماعيلية',
+    'Hurghada': 'الغردقة', 'Sharm el-Sheikh': 'شرم الشيخ', 'Tabuk': 'تبوك', 'Riyadh': 'الرياض',
+    'Jeddah': 'جدة', 'Mecca': 'مكة', 'Makkah': 'مكة', 'Medina': 'المدينة المنورة',
+    'Madinah': 'المدينة المنورة', 'Dammam': 'الدمام', 'Khobar': 'الخبر', 'Dhahran': 'الظهران',
+    'Abha': 'أبها', 'Jazan': 'جازان', 'Najran': 'نجران', 'Hail': 'حائل', 'Buraidah': 'بريدة',
+    'Yanbu': 'ينبع', 'Jubail': 'الجبيل', 'Taif': 'الطائف', 'Al Bahah': 'الباحة',
+    'Bandar Abbas': 'بندر عباس', 'Tehran': 'طهران', 'Isfahan': 'أصفهان', 'Shiraz': 'شيراز',
+    'Tabriz': 'تبريز', 'Mashhad': 'مشهد', 'Kerman': 'كرمان', 'Yazd': 'يزد',
+    'Bushehr': 'بوشهر', 'Zahedan': 'زاهدان', 'Kermanshah': 'كرمانشاه', 'Ahvaz': 'الأهواز',
+    'Qom': 'قم', 'Kashan': 'كاشان', 'Antakya': 'أنطاكيا', 'Antioch': 'أنطاكيا',
+    'Istanbul': 'إسطنبول', 'Ankara': 'أنقرة', 'Izmir': 'إزمير', 'Bursa': 'بورصة',
+    'Adana': 'أضنة', 'Gaziantep': 'غازي عنتاب', 'Diyarbakir': 'ديار بكر', 'Van': 'وان',
+    'Erzurum': 'أرضروم', 'Trabzon': 'طرابزون', 'Al Hoceima': 'الحسيمة', 'Al-Hoceima': 'الحسيمة',
+    'Hoceima': 'الحسيمة', 'Casablanca': 'الدار البيضاء', 'Rabat': 'الرباط', 'Fes': 'فاس',
+    'Fez': 'فاس', 'Marrakesh': 'مراكش', 'Marrakech': 'مراكش', 'Tangier': 'طنجة',
+    'Agadir': 'أكادير', 'Oujda': 'وجدة', 'Meknes': 'مكناس', 'Nador': 'الناظور',
+    'Midelt': 'ميدلت', 'Ouarzazate': 'ورزازات', 'Tetouan': 'تطوان',
+    'Algiers': 'الجزائر العاصمة', 'Oran': 'وهران', 'Constantine': 'قسنطينة', 'Annaba': 'عنابة',
+    'Tunis': 'تونس', 'Sfax': 'صفاقس', 'Sousse': 'سوسة', 'Bizerte': 'بنزرت',
+    'Tripoli': 'طرابلس', 'Benghazi': 'بنغازي', 'Misrata': 'مصراتة',
+    'Khartoum': 'الخرطوم', 'Port Sudan': 'بورتسودان', 'Kassala': 'كسلا',
+    'Baghdad': 'بغداد', 'Basra': 'البصرة', 'Mosul': 'الموصل', 'Erbil': 'أربيل',
+    'Kirkuk': 'كركوك', 'Najaf': 'النجف', 'Karbala': 'كربلاء', 'Sulaymaniyah': 'السليمانية',
+    'Damascus': 'دمشق', 'Aleppo': 'حلب', 'Homs': 'حمص', 'Latakia': 'اللاذقية',
+    'Hama': 'حماة', 'Beirut': 'بيروت', 'Tripoli LB': 'طرابلس', 'Sidon': 'صيدا',
+    'Tyre': 'صور', 'Amman': 'عمّان', 'Aqaba': 'العقبة', 'Irbid': 'إربد', 'Zarqa': 'الزرقاء',
+    'Kuwait City': 'مدينة الكويت', 'Manama': 'المنامة', 'Doha': 'الدوحة',
+    'Abu Dhabi': 'أبوظبي', 'Dubai': 'دبي', 'Sharjah': 'الشارقة', 'Muscat': 'مسقط',
+    'Salalah': 'صلالة', 'Sanaa': 'صنعاء', 'Sana\'a': 'صنعاء', 'Aden': 'عدن',
+    'Hodeidah': 'الحديدة', 'Taiz': 'تعز', 'Mogadishu': 'مقديشو', 'Hargeisa': 'هرجيسا',
+    'Nouakchott': 'نواكشوط', 'Djibouti City': 'مدينة جيبوتي', 'Asmara': 'أسمرة',
+    'Gaza': 'غزة', 'Ramallah': 'رام الله', 'Nablus': 'نابلس', 'Hebron': 'الخليل',
+    'Jerusalem': 'القدس', 'Haifa': 'حيفا', 'Tel Aviv': 'تل أبيب',
+    'Nicosia': 'نيقوسيا', 'Limassol': 'ليماسول', 'Athens': 'أثينا', 'Crete': 'كريت',
+    'Malaga': 'مالقة', 'Armilla': 'أرميّا', 'Seville': 'إشبيلية', 'Madrid': 'مدريد',
+    'Lisbon': 'لشبونة', 'Rome': 'روما', 'Athens GR': 'أثينا',
+    'Baku': 'باكو', 'Tbilisi': 'تبليسي', 'Yerevan': 'يريفان', 'Ashgabat': 'عشق آباد',
+    'Tashkent': 'طشقند', 'Kabul': 'كابل', 'Karachi': 'كراتشي', 'Islamabad': 'إسلام آباد',
+    'Lahore': 'لاهور', 'Quetta': 'كويتا', 'Peshawar': 'بيشاور',
+    'Gerash': 'جراش', 'Minab': 'ميناب', 'Hajjiabad': 'حاجي آباد', 'Damghan': 'دامغان',
+    'Tokar': 'طوكر', 'Dogonbadan': 'دوغنبدان', 'Qarnabad': 'قرن آباد',
+    'Mendoza': 'مندوزا', 'Cabacao': 'كاباكاو', 'Mangapapa': 'مانغابابا'
+  };
+
+  /* Multi-word / phrase places & regions */
+  var PHRASES = {
+    'South Sandwich Islands': 'جزر ساندويتش الجنوبية',
+    'South Sandwich Islands region': 'منطقة جزر ساندويتش الجنوبية',
+    'Fiji region': 'منطقة فيجي',
+    'Tonga region': 'منطقة تونغا',
+    'Vanuatu region': 'منطقة فانواتو',
+    'Solomon Islands': 'جزر سليمان',
+    'Kermadec Islands region': 'منطقة جزر كرماديك',
+    'Kuril Islands': 'جزر الكوريل',
+    'Andreanof Islands, Aleutian Islands, Alaska': 'جزر أندريانوف، جزر ألوتيان، ألاسكا',
+    'off the coast of': 'قبالة سواحل',
+    'near the coast of': 'قرب سواحل',
+    'offshore': 'قبالة الشاطئ',
+    'central': 'وسط',
+    'eastern': 'شرق',
+    'western': 'غرب',
+    'northern': 'شمال',
+    'southern': 'جنوب',
+    'Pacific-Antarctic Ridge': 'حيد المحيط الهادئ–القطب الجنوبي',
+    'Mid-Indian Ridge': 'الحيد الهندي الأوسط',
+    'Reykjanes Ridge': 'حيد ريكجانيس',
+    'Ascension Island region': 'منطقة جزيرة أسينشين',
+    'Balleny Islands region': 'منطقة جزر باليني',
+    'Macquarie Island region': 'منطقة جزيرة ماكواري'
+  };
+
+  function translateToken(name) {
+    if (!name) return name;
+    var t = name.trim();
+    if (PHRASES[t]) return PHRASES[t];
+    if (CITIES[t]) return CITIES[t];
+    if (COUNTRIES[t]) return COUNTRIES[t];
+    /* strip diacritics-ish USGS mangling: try ASCII-fold common forms */
+    var simple = t.normalize ? t.normalize('NFD').replace(/[\u0300-\u036f]/g, '') : t;
+    if (CITIES[simple]) return CITIES[simple];
+    if (COUNTRIES[simple]) return COUNTRIES[simple];
+    return t; /* unknown — keep as-is, no guessing */
+  }
+
+  function translatePlaceTail(tail) {
+    if (!tail) return tail;
+    var t = tail.trim();
+    if (PHRASES[t]) return PHRASES[t];
+    /* "City, Country" */
+    var m = t.match(/^(.+?),\s*(.+)$/);
+    if (m) {
+      return translateToken(m[1]) + '، ' + translateToken(m[2]);
+    }
+    return translateToken(t);
+  }
+
+  function arPlace(place) {
+    if (!place) return 'موقع غير مذكور';
+    var p = String(place).trim();
+
+    if (PHRASES[p]) return PHRASES[p];
+
+    /* "36 km NNE of Suez, Egypt" */
+    var dist = p.match(/^(\d+(?:\.\d+)?)\s*km\s+([A-Za-z]{1,3})\s+of\s+(.+)$/i);
+    if (dist) {
+      var km = dist[1];
+      var dir = COMPASS[dist[2].toUpperCase()] || dist[2];
+      var where = translatePlaceTail(dist[3]);
+      return km + ' كم ' + dir + ' ' + where;
+    }
+
+    /* "South Sandwich Islands region" */
+    var reg = p.match(/^(.+?)\s+region$/i);
+    if (reg) {
+      var core = reg[1].trim();
+      var coreAr = PHRASES[core] || translatePlaceTail(core);
+      if (coreAr.indexOf('منطقة') === 0) return coreAr;
+      return 'منطقة ' + coreAr;
+    }
+
+    /* "offshore X" / "off the coast of X" */
+    var off1 = p.match(/^offshore\s+(.+)$/i);
+    if (off1) return 'قبالة الشاطئ — ' + translatePlaceTail(off1[1]);
+    var off2 = p.match(/^off the coast of\s+(.+)$/i);
+    if (off2) return 'قبالة سواحل ' + translatePlaceTail(off2[1]);
+    var near = p.match(/^near the coast of\s+(.+)$/i);
+    if (near) return 'قرب سواحل ' + translatePlaceTail(near[1]);
+
+    return translatePlaceTail(p);
+  }
+
+  /* ========== EONET categories ========== */
+  var EONET_CAT = {
+    'Wildfires': 'حرائق غابات',
+    'Severe Storms': 'عواصف شديدة',
+    'Volcanoes': 'براكين',
+    'Sea and Lake Ice': 'جليد بحري وبحيري',
+    'Water Color': 'لون المياه',
+    'Dust and Haze': 'غبار وضباب',
+    'Earthquakes': 'زلازل',
+    'Floods': 'فيضانات',
+    'Landslides': 'انزلاقات أرضية',
+    'Manmade': 'أحداث بشرية المنشأ',
+    'Snow': 'ثلوج',
+    'Temperature Extremes': 'درجات حرارة متطرفة',
+    'Drought': 'جفاف'
+  };
+
+  function arCategory(title) {
+    return EONET_CAT[title] || title;
+  }
+
+  /* ========== Fetch with timeout ========== */
+  function fetchJSON(url, timeoutMs) {
+    var ctrl = new AbortController();
+    var to = setTimeout(function () { ctrl.abort(); }, timeoutMs || 15000);
+    return fetch(url, { signal: ctrl.signal, cache: 'no-store', credentials: 'omit' })
+      .then(function (res) {
+        if (!res.ok) {
+          var err = new Error('HTTP ' + res.status);
+          err.status = res.status;
+          throw err;
+        }
+        return res.json();
+      })
+      .finally(function () { clearTimeout(to); });
+  }
+
+  function setChip(el, state, label) {
+    el.className = 'chip ' + state;
+    el.textContent = label;
+  }
+
+  function setPanelStatus(id, state, label) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.className = 'chip ' + state;
+    el.textContent = label;
+  }
+
+  function skeletonHTML() {
+    return '<div class="sk lg"></div><div class="sk md"></div><div class="sk sm"></div><div class="sk lg"></div><div class="sk md"></div>';
+  }
+
+  function magClass(m) {
+    return m >= 6 ? 'mag hi' : 'mag';
+  }
+
+  function renderQuakes(listEl, features, emptyMsg) {
+    if (!features || !features.length) {
+      listEl.innerHTML = '<div class="ok-box">' + esc(emptyMsg || 'لا أحداث ضمن المعايير حالياً.') + '</div>';
+      return;
+    }
+    var html = '';
+    for (var i = 0; i < features.length; i++) {
+      var f = features[i];
+      var p = f.properties || {};
+      var g = (f.geometry && f.geometry.coordinates) || [];
+      var mag = p.mag;
+      var placeAr = arPlace(p.place);
+      var when = ago(p.time);
+      var depth = g[2] != null ? fmtNum(Math.round(g[2] * 10) / 10) + ' كم عمق' : '';
+      var url = p.url || '#';
+      html += '<div class="feed-item">';
+      html += '<p class="title"><span class="' + magClass(mag) + '">' + esc(fmtNum(mag)) + '</span> ' + esc(placeAr) + '</p>';
+      html += '<div class="meta">';
+      html += '<span>' + esc(when) + '</span>';
+      if (depth) html += '<span>' + esc(depth) + '</span>';
+      if (p.felt != null) html += '<span>بلاغات إحساس: ' + esc(fmtNum(p.felt)) + '</span>';
+      html += '<a href="' + esc(url) + '" target="_blank" rel="noopener">تفاصيل USGS</a>';
+      html += '</div></div>';
+    }
+    listEl.innerHTML = html;
+  }
+
+  function renderEonet(listEl, events) {
+    if (!events || !events.length) {
+      listEl.innerHTML = '<div class="ok-box">لا أحداث نشطة ضمن النافذة الحالية.</div>';
+      return;
+    }
+    var html = '';
+    for (var i = 0; i < events.length; i++) {
+      var e = events[i];
+      var cats = (e.categories || []).map(function (c) { return arCategory(c.title || c.id); }).join(' · ');
+      var link = (e.sources && e.sources[0] && e.sources[0].url) || (e.link) || '#';
+      var geo = '';
+      if (e.geometry && e.geometry.length) {
+        var last = e.geometry[e.geometry.length - 1];
+        if (last && last.date) geo = ago(last.date);
+      }
+      html += '<div class="feed-item">';
+      html += '<p class="title">' + esc(e.title || 'حدث بدون عنوان') + '</p>';
+      html += '<div class="meta">';
+      html += '<span>' + esc(cats || 'بدون فئة') + '</span>';
+      if (geo) html += '<span>آخر هندسة: ' + esc(geo) + '</span>';
+      html += '<a href="' + esc(link) + '" target="_blank" rel="noopener">المصدر</a>';
+      html += '</div></div>';
+    }
+    listEl.innerHTML = html;
+  }
+
+  /* ========== Citations ========== */
+  var CITATIONS = {
+    about: function (d) {
+      return 'U.S. Geological Survey; NASA Earth Observatory Natural Event Tracker (EONET); OCHA Humanitarian Data Exchange (HDX) / CRED EM-DAT. ' +
+        'عرض تعريبي عبر «مرصد JABALF15 العربي للكوارث». تاريخ الاطّلاع: ' + d + '.';
+    },
+    method: function (d) {
+      return 'منهج التعريب والعرض: مرصد JABALF15 العربي للكوارث (وسيط تعريبي). البيانات الأصلية: USGS FDSN، NASA EONET، HDX. تاريخ الاطّلاع: ' + d + '.';
+    },
+    sources: function (d) {
+      return 'المصادر: USGS Earthquake Hazards Program (FDSN Event Web Service); NASA EONET v3; HDX CKAN package_show (emdat-country-profiles). ' +
+        'تجميع العرض: مرصد JABALF15 العربي للكوارث. تاريخ الاطّلاع: ' + d + '.';
+    },
+    history: function (d) {
+      return 'طبقة منهجية مضمّنة (بلا أرقام كوارث): مرصد JABALF15 العربي للكوارث. تاريخ الاطّلاع: ' + d + '.';
+    },
+    limits: function (d) {
+      return 'بيان حدود الاستخدام: مرصد JABALF15 العربي للكوارث — لا إنذارات ولا توقعات ولا بديل عن الجهات الرسمية. تاريخ الاطّلاع: ' + d + '.';
+    },
+    attribution: function (d) {
+      return 'U.S. Geological Survey (Public Domain); NASA EONET; OCHA HDX; CRED EM-DAT (شروط الاستخدام تمنع أداة منافسة وتشترط الاستشهاد؛ الاستخدام غير التجاري بعد التسجيل). ' +
+        'واجهة العرض: مرصد JABALF15 العربي للكوارث (وسيط تعريبي). تاريخ الاطّلاع: ' + d + '.';
+    },
+    cors: function (d) {
+      return 'سجل تحقق CORS لجلسة البناء — مرصد JABALF15 العربي للكوارث. المصادر: USGS، NASA EONET، HDX. تاريخ الاطّلاع: ' + d + '.';
+    },
+    legal: function (d) {
+      return '© 2026 JABALF15 (jabalf15ai). مرصد JABALF15 العربي للكوارث — جميع الحقوق محفوظة (All Rights Reserved). تاريخ الاطّلاع: ' + d + '.';
+    }
+  };
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () {
+        return fallbackCopy(text);
+      });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+    } finally {
+      document.body.removeChild(ta);
+    }
+  }
+
+  /* ========== Loaders ========== */
+  var timerId = null;
+  var REFRESH_MS = 300000;
+
+  function urls() {
+    var now = new Date();
+    var d7 = new Date(now.getTime() - 7 * 864e5);
+    var d30 = new Date(now.getTime() - 30 * 864e5);
+    var s7 = isoDateUTC(d7);
+    var s30 = isoDateUTC(d30);
+    return {
+      global: 'https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&orderby=time&limit=200&minmagnitude=4.5&starttime=' + s7,
+      arab: 'https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&orderby=time&limit=200&minmagnitude=3&minlatitude=12&maxlatitude=38&minlongitude=-18&maxlongitude=60&starttime=' + s30,
+      eonet: 'https://eonet.gsfc.nasa.gov/api/v3/events?status=open&days=30&limit=60',
+      emdat: 'https://data.humdata.org/api/3/action/package_show?id=emdat-country-profiles'
+    };
+  }
+
+  function loadAll() {
+    var u = urls();
+    var linkG = document.getElementById('link-usgs-g');
+    var linkA = document.getElementById('link-usgs-a');
+    if (linkG) linkG.href = u.global;
+    if (linkA) linkA.href = u.arab;
+
+    document.getElementById('liveLabel').textContent = 'جارٍ التحديث…';
+    document.getElementById('list-global').innerHTML = skeletonHTML();
+    document.getElementById('list-arab').innerHTML = skeletonHTML();
+    document.getElementById('list-eonet').innerHTML = skeletonHTML();
+
+    setPanelStatus('st-global', 'load', 'يُحمَّل');
+    setPanelStatus('st-arab', 'load', 'يُحمَّل');
+    setPanelStatus('st-eonet', 'load', 'يُحمَّل');
+    setChip(document.getElementById('chipUsgsG'), 'load', 'USGS عالمي…');
+    setChip(document.getElementById('chipUsgsA'), 'load', 'USGS المنطقة…');
+    setChip(document.getElementById('chipEonet'), 'load', 'EONET…');
+    setChip(document.getElementById('chipEmdat'), 'load', 'EM-DAT/HDX…');
+
+    /* Global quakes */
+    fetchJSON(u.global, 15000).then(function (data) {
+      var feats = (data && data.features) || [];
+      var count = (data && data.metadata && data.metadata.count != null) ? data.metadata.count : feats.length;
+      document.getElementById('kpiGlobal').textContent = fmtNum(count);
+      renderQuakes(document.getElementById('list-global'), feats, 'لا زلازل عالمية ≥ 4.5 خلال 7 أيام.');
+      setPanelStatus('st-global', 'ok', 'نجح · ' + fmtNum(feats.length));
+      setChip(document.getElementById('chipUsgsG'), 'ok', 'USGS عالمي ✓');
+    }).catch(function (err) {
+      document.getElementById('kpiGlobal').textContent = '—';
+      document.getElementById('list-global').innerHTML =
+        '<div class="err-box"><strong>تعذّر تحميل الزلازل العالمية.</strong><br>' +
+        esc(err && err.name === 'AbortError' ? 'انتهت المهلة (15 ثانية) أو أُلغي الطلب.' : (err && err.message) || 'خطأ شبكة') +
+        '<br>المصدر: USGS FDSN. بقية اللوحات غير مرتبطة بهذا الفشل.</div>';
+      setPanelStatus('st-global', 'fail', 'فشل');
+      setChip(document.getElementById('chipUsgsG'), 'fail', 'USGS عالمي ✗');
+    });
+
+    /* Arab region */
+    fetchJSON(u.arab, 15000).then(function (data) {
+      var feats = (data && data.features) || [];
+      var count = (data && data.metadata && data.metadata.count != null) ? data.metadata.count : feats.length;
+      document.getElementById('kpiArab').textContent = fmtNum(count);
+      renderQuakes(document.getElementById('list-arab'), feats, 'لا زلازل في صندوق المنطقة ≥ 3 خلال 30 يوماً.');
+      setPanelStatus('st-arab', 'ok', 'نجح · ' + fmtNum(feats.length));
+      setChip(document.getElementById('chipUsgsA'), 'ok', 'USGS المنطقة ✓');
+    }).catch(function (err) {
+      document.getElementById('kpiArab').textContent = '—';
+      document.getElementById('list-arab').innerHTML =
+        '<div class="err-box"><strong>تعذّر تحميل زلازل المنطقة العربية.</strong><br>' +
+        esc(err && err.name === 'AbortError' ? 'انتهت المهلة (15 ثانية) أو أُلغي الطلب.' : (err && err.message) || 'خطأ شبكة') +
+        '<br>المصدر: USGS FDSN — الصندوق الجغرافي الثابت.</div>';
+      setPanelStatus('st-arab', 'fail', 'فشل');
+      setChip(document.getElementById('chipUsgsA'), 'fail', 'USGS المنطقة ✗');
+    });
+
+    /* EONET */
+    fetchJSON(u.eonet, 15000).then(function (data) {
+      var events = (data && data.events) || [];
+      document.getElementById('kpiEonet').textContent = fmtNum(events.length);
+      renderEonet(document.getElementById('list-eonet'), events);
+      setPanelStatus('st-eonet', 'ok', 'نجح · ' + fmtNum(events.length));
+      setChip(document.getElementById('chipEonet'), 'ok', 'EONET ✓');
+    }).catch(function (err) {
+      document.getElementById('kpiEonet').textContent = '—';
+      document.getElementById('list-eonet').innerHTML =
+        '<div class="err-box"><strong>تعذّر تحميل أحداث EONET.</strong><br>' +
+        esc(err && err.name === 'AbortError' ? 'انتهت المهلة (15 ثانية) أو أُلغي الطلب.' : (err && err.message) || 'خطأ شبكة') +
+        '<br>المصدر: NASA EONET v3.</div>';
+      setPanelStatus('st-eonet', 'fail', 'فشل');
+      setChip(document.getElementById('chipEonet'), 'fail', 'EONET ✗');
+    });
+
+    /* EM-DAT metadata via HDX */
+    fetchJSON(u.emdat, 15000).then(function (data) {
+      if (!data || !data.success || !data.result) throw new Error('استجابة HDX غير متوقعة');
+      var r = data.result;
+      var mod = r.metadata_modified || (r.resources && r.resources[0] && r.resources[0].last_modified) || null;
+      var modDate = mod ? new Date(mod) : null;
+      var label = modDate && !isNaN(modDate.getTime()) ? formatStamp(modDate) : (mod || 'غير متوفر');
+      document.getElementById('kpiEmdat').textContent = label;
+      var resName = (r.resources && r.resources[0] && r.resources[0].name) || '—';
+      var resUrl = (r.resources && r.resources[0] && r.resources[0].url) || 'https://data.humdata.org/dataset/emdat-country-profiles';
+      var title = r.title || 'EM-DAT Country Profiles';
+      document.getElementById('emdat-status-text').innerHTML =
+        ' الحزمة «' + esc(title) + '» · آخر تعديل معلن: <strong>' + esc(label) + '</strong>' +
+        ' · المورد: <a href="' + esc(resUrl) + '" target="_blank" rel="noopener">' + esc(resName) + '</a>' +
+        ' · لا يُحمَّل ملف البيانات داخل المرصد.';
+      setChip(document.getElementById('chipEmdat'), 'ok', 'EM-DAT/HDX ✓');
+    }).catch(function (err) {
+      document.getElementById('kpiEmdat').textContent = '—';
+      document.getElementById('emdat-status-text').innerHTML =
+        ' <strong>فشل التحقق من سجل EM-DAT على HDX.</strong> ' +
+        esc(err && err.name === 'AbortError' ? 'انتهت المهلة (15 ثانية).' : (err && err.message) || 'خطأ شبكة') +
+        ' — لم تُعرض أي أرقام من EM-DAT.';
+      setChip(document.getElementById('chipEmdat'), 'fail', 'EM-DAT/HDX ✗');
+    });
+
+    var now = new Date();
+    document.getElementById('lastUpdate').textContent = formatStamp(now);
+    document.getElementById('lastUpdate').setAttribute('datetime', now.toISOString());
+    document.getElementById('liveLabel').textContent = 'حي — مصادر مستقلة';
+  }
+
+  function schedule() {
+    if (timerId) clearInterval(timerId);
+    timerId = setInterval(loadAll, REFRESH_MS);
+  }
+
+  /* ========== Boot ========== */
+  document.getElementById('btnRefresh').addEventListener('click', function () {
+    loadAll();
+    schedule();
+  });
+
+  document.querySelectorAll('[data-cite]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var key = btn.getAttribute('data-cite');
+      var fn = CITATIONS[key];
+      if (!fn) return;
+      var d = formatStamp(new Date());
+      copyText(fn(d)).then(function () {
+        var old = btn.textContent;
+        btn.textContent = 'تم النسخ';
+        setTimeout(function () { btn.textContent = old; }, 1600);
+      });
+    });
+  });
+
+  /* Offline-friendly: page already has Arabic structure; loadAll will fill error boxes */
+  loadAll();
+  schedule();
+
+  /* Expose for acceptance tests in console */
+  window.JabalObservatory = {
+    arPlace: arPlace,
+    ago: ago,
+    arUnit: arUnit,
+    COMPASS: COMPASS,
+    COUNTRIES: COUNTRIES,
+    CITIES: CITIES,
+    esc: esc,
+    fmtNum: fmtNum
+  };
+})();
+</script>
+</body>
+</html>

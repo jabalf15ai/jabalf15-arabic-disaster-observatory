@@ -19,8 +19,13 @@ A single self-contained `index.html` that:
 
 ## Live
 
-Production URL is published on **Vercel** under the owner's account after deploy  
-(project name: `jabalf15-arabic-disaster-observatory`).
+| | URL |
+|--|-----|
+| **Production (stable)** | https://jabalf15-disaster-obs.vercel.app |
+| **Vercel project** | `jabalf15-arabic-disaster-observatory` (team: jabalf15ai-7693s-projects) |
+| **GitHub** | https://github.com/jabalf15ai/jabalf15-arabic-disaster-observatory |
+
+Standalone — **not** a path on jabalf15.com.
 
 ## Open offline
 
